@@ -1,0 +1,9 @@
+/target
+/data
+.env
+*.log
+
+/assets/ffmpeg.exe
+
+/dist
+/mockup

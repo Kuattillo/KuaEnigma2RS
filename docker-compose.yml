@@ -1,0 +1,22 @@
+services:
+  kuaenigma-rs:
+    build: .
+    image: ghcr.io/kuattillo/kuaenigma2rs:latest
+    container_name: kuaenigma-rs
+    restart: unless-stopped
+    ports:
+      - "${KUA_PORT:-8790}:${KUA_PORT:-8790}"
+    environment:
+      # puerto del servidor web (también se publica arriba; cámbialo en .env)
+      KUA_PORT: "${KUA_PORT:-8790}"
+      # deco Enigma2
+      E2_HOST: "${E2_HOST:-192.168.1.50}"
+      E2_PORT: "${E2_PORT:-888}"
+      E2_STREAM_PORT: "${E2_STREAM_PORT:-8001}"
+      E2_USER: "${E2_USER:-}"
+      E2_PASSWORD: "${E2_PASSWORD:-}"
+      E2_BOUQUET: "${E2_BOUQUET:-Movistar+ IPLUSHD}"
+      KUA_DATA_DIR: /data
+      RUST_LOG: "${RUST_LOG:-info}"
+    volumes:
+      - ./data:/data

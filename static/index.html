@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>KuaEnigma2 RS</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-multi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6"/></g></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></g></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="14" height="12" rx="1.5"/><rect x="9" y="11" width="12" height="10" rx="1.5"/></g></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3v4h-4"/></g></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M7 9h6M7 13h10M7 17h4"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4.5 3.5v-15L7 6H4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star-on" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="8.4" opacity=".55"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" fill="currentColor" stroke="none"/><path d="M4 4l16 16" opacity=".7"/></g></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M9 4v16"/><path d="M5.6 8.5h1M5.6 11.5h1"/></g></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></g></symbol>
+  <symbol id="i-epggrid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M3 9h18M9 9v11M15 9v11"/></g></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13" r="3.4"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="13" y="5" width="4" height="14" rx="1"/></g></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11 6l-6 6 6 6z"/><path d="M19 6l-6 6 6 6z"/></g></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><g fill="currentColor"><path d="M13 6l6 6-6 6z"/><path d="M5 6l6 6-6 6z"/></g></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14"/><path d="M14 4.5L17.5 8 14 11.5"/><path d="M21 16H7"/><path d="M10 12.5L6.5 16l3.5 3.5"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></g></symbol>
+</svg>
+
+<div id="glow"></div>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+          <rect x="2.5" y="4.5" width="19" height="13" rx="2.6" stroke="var(--accent2)" stroke-width="1.5"/>
+          <path d="M8 21h8M12 17.5V21" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M9.6 8.3l5 2.9-5 2.9V8.3z" fill="var(--accent)"/>
+          <path d="M5.6 8.6c1.2-1.3 2.6-2 4.2-2M18.4 13.4c-1.2 1.3-2.6 2-4.2 2" stroke="var(--accent2)" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Kua<b>Enigma2 RS</b></h1>
+        <small>Enigma2 · reproductor ligero</small>
+      </div>
+    </div>
+    <span class="pill" id="decoPill"><span class="dot"></span><span id="decoName">Sin deco</span></span>
+    <span class="pill" id="epgPill">EPG · —</span>
+    <div class="spacer"></div>
+    <span class="clock" id="clock">--:--</span>
+    <button class="iconbtn" id="btnAsk" hidden title="Asistente de IA (Ctrl+K)" aria-label="Asistente de IA"><svg width="17" height="17"><use href="#i-spark"/></svg></button>
+    <button class="iconbtn mobile-only" id="btnListMobile" title="Ver la lista de canales" aria-label="Ver la lista de canales"><svg width="17" height="17"><use href="#i-panel"/></svg></button>
+    <button class="iconbtn" id="btnSettingsTop" title="Ajustes" aria-label="Ajustes"><svg width="17" height="17"><use href="#i-gear"/></svg></button>
+  </header>
+
+  <div class="body">
+    <aside class="panel" id="panel" aria-label="Canales">
+      <div class="search">
+        <svg width="14" height="14"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Buscar canal o programa…" autocomplete="off" aria-label="Buscar canal">
+      </div>
+      <div class="chips" id="kinds">
+        <button class="chip on" data-kind="tv" type="button">Canales</button>
+        <button class="chip" data-kind="rec" type="button">Grabaciones</button>
+        <button class="chip" data-kind="timers" type="button">Programadas</button>
+        <span class="spacerchip"></span>
+      </div>
+      <div class="catbar" id="catBar"><select id="cat" aria-label="Sección de canales"></select></div>
+      <div class="rows" id="list" role="list"></div>
+      <div class="panel-foot">
+        <button class="mini" id="btnRefresh" type="button">Actualizar</button>
+        <span class="footver" id="footVer">v0.1.0</span>
+        <button class="mini sidebtn" id="btnSide" type="button" title="Mover la lista al otro lado" aria-label="Mover la lista al otro lado"><svg width="15" height="15"><use href="#i-swap"/></svg></button>
+      </div>
+    </aside>
+
+    <div class="grip" id="gripPanel" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Ancho de la lista"></div>
+
+    <main class="stage">
+      <div class="screen" id="screen">
+        <div class="tiles single" id="tiles"></div>
+
+        <section class="epgmulti" id="epgMulti" hidden aria-labelledby="epgMultiTitle">
+          <header class="em-head">
+            <h3 id="epgMultiTitle">EPG Múltiple <span class="em-badge">7 DÍAS</span></h3>
+            <span class="g-status" id="epgMultiStatus" role="status" aria-live="polite"></span>
+            <button class="btn" id="epgMultiToday" type="button">Hoy</button>
+            <button class="btn" id="epgMultiClose" type="button">Cerrar</button>
+          </header>
+          <div class="em-days" id="epgMultiDays"></div>
+          <div class="em-tools">
+            <input id="epgMultiSearch" type="search" placeholder="Buscar programa…" autocomplete="off" aria-label="Buscar programa">
+            <select id="epgMultiCat" aria-label="Sección"></select>
+            <div class="seg" id="epgMultiZoom" role="group" aria-label="Escala de tiempo">
+              <button type="button" data-zoom="30">30 min</button>
+              <button type="button" data-zoom="60">60 min</button>
+              <button type="button" data-zoom="120">120 min</button>
+            </div>
+            <span class="em-nowlabel" id="epgMultiNow">Ahora · --:--</span>
+          </div>
+          <div class="em-body">
+            <div class="em-channels">
+              <div class="em-chhead">Canal</div>
+              <div class="em-chlist" id="emChList"></div>
+            </div>
+            <div class="em-scroll" id="epgMultiScroll">
+              <div class="em-timeline" id="emTimeline">
+                <div class="em-hours" id="emHours"></div>
+                <div id="emTracks"></div>
+              </div>
+            </div>
+          </div>
+          <footer class="em-legend">
+            <span><i class="sw"></i> En emisión</span>
+            <span><i class="sw red"></i> Programado para grabar</span>
+            <span><i class="sw grey"></i> Ya emitido</span>
+            <span class="right">Haz clic en un programa futuro para programarlo · los ya empezados no se pueden grabar</span>
+          </footer>
+        </section>
+
+        <div class="em-pop" id="epgMultiPop" hidden></div>
+
+        <section class="guide" id="guide" hidden aria-labelledby="guideTitle">
+          <header class="guide-head">
+            <h3 id="guideTitle">Programación</h3>
+            <span class="g-status" id="guideStatus" role="status" aria-live="polite"></span>
+            <button class="btn" id="guideClose" type="button">Cerrar</button>
+          </header>
+          <div class="guide-body" id="guideBody"></div>
+        </section>
+      </div>
+
+      <div class="grip-h" id="gripDeck" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Alto de la pantalla de vídeo"></div>
+
+      <div class="nowbar" id="nowBar">
+        <span class="now-logo" id="nowLogo"></span>
+        <div class="now-main">
+          <div class="now-title"><span class="now-num" id="nowNum">--</span><strong id="nowName">Sin canal</strong><span class="badge mode" id="nowMode" hidden>DIRECTO</span></div>
+          <div class="now-epg" id="nowEpg">Elige un canal de la lista.</div>
+          <div class="prog" id="nowProgWrap" hidden><i id="nowProg"></i></div>
+        </div>
+        <div class="now-side">
+          <span id="nowTimes"></span>
+          <div class="recctl" id="recCtl" hidden>
+            <button id="rcBack" type="button" title="Retroceder 30 segundos"><svg width="15" height="15"><use href="#i-back"/></svg></button>
+            <button id="rcPlay" type="button" title="Reproducir o pausar"><svg width="15" height="15"><use href="#i-play"/></svg></button>
+            <button id="rcFwd" type="button" title="Avanzar 30 segundos"><svg width="15" height="15"><use href="#i-fwd"/></svg></button>
+            <span id="rcTime">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck">
+        <button class="fn" id="btnMulti" type="button" aria-pressed="false" title="Ver cuatro canales a la vez">
+          <span class="ico c-vio"><svg width="19" height="19"><use href="#i-multi"/></svg></span><span class="lbl">Multivisión</span>
+        </button>
+        <button class="fn" id="btnGuide" type="button" title="Programación del canal (G)">
+          <span class="ico c-blue"><svg width="19" height="19"><use href="#i-guide"/></svg></span><span class="lbl">Guía</span>
+        </button>
+        <button class="fn" id="btnEpgMulti" type="button" title="Guía de todos los canales (E)">
+          <span class="ico c-indigo"><svg width="19" height="19"><use href="#i-epggrid"/></svg></span><span class="lbl">EPG Múltiple</span>
+        </button>
+        <button class="fn" id="btnSound" type="button" title="Igualar el volumen y ecualizador">
+          <span class="ico c-amber"><svg width="19" height="19"><use href="#i-sound"/></svg></span><span class="lbl">Sonido</span>
+        </button>
+        <button class="fn" id="btnRec" type="button" title="Grabar el programa que está en emisión">
+          <span class="ico c-red"><svg width="19" height="19"><use href="#i-rec"/></svg></span><span class="lbl">Grabar</span>
+        </button>
+        <button class="fn" id="btnShot" type="button" title="Guardar una foto de la imagen actual">
+          <span class="ico c-lime"><svg width="19" height="19"><use href="#i-camera"/></svg></span><span class="lbl">Foto</span>
+        </button>
+        <button class="fn" id="btnFav" type="button" aria-pressed="false" title="Favorito (S)">
+          <span class="ico c-pink"><svg width="19" height="19"><use href="#i-star" id="favUse"/></svg></span><span class="lbl">Favorito</span>
+        </button>
+        <button class="fn" id="btnPip" type="button" title="Ventana flotante (P)">
+          <span class="ico c-cyan"><svg width="19" height="19"><use href="#i-pip"/></svg></span><span class="lbl">Ventana</span>
+        </button>
+        <button class="fn" id="btnFull" type="button" title="Pantalla completa (F)">
+          <span class="ico c-green"><svg width="19" height="19"><use href="#i-full"/></svg></span><span class="lbl">Pantalla</span>
+        </button>
+        <button class="fn" id="btnStop" type="button" title="Pedir al deco que corte el stream">
+          <span class="ico c-red"><svg width="19" height="19"><use href="#i-stop"/></svg></span><span class="lbl">Parar deco</span>
+        </button>
+        <div class="sep"></div>
+        <button class="fn" id="btnPanel" type="button" title="Ocultar la lista (C)">
+          <span class="ico c-slate"><svg width="19" height="19"><use href="#i-panel"/></svg></span><span class="lbl">Lista</span>
+        </button>
+      </div>
+
+      <div class="deck" id="multiCtl" hidden>
+        <button class="fn" id="lyMosaic" type="button" aria-pressed="true"><span class="ico c-vio"><svg width="18" height="18"><use href="#i-grid"/></svg></span><span class="lbl">Cuadrícula</span></button>
+        <button class="fn" id="lyFocus" type="button" aria-pressed="false"><span class="ico c-blue"><svg width="18" height="18"><use href="#i-focus"/></svg></span><span class="lbl">Foco</span></button>
+        <button class="fn" id="btnRot" type="button" aria-pressed="false"><span class="ico c-amber"><svg width="18" height="18"><use href="#i-rotate"/></svg></span><span class="lbl">Rotar audio</span></button>
+        <label class="fn rotlabel"><span class="lbl">Cada</span>
+          <select id="rotSecs" class="selmini">
+            <option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="status">
+        <span class="leaf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 4C12 4 5 8 5 16c0 2 .6 3.4.6 3.4S8 11 20 4z"/><path d="M4 21c1-4 4-8 9-11"/></svg></span>
+        <span id="statusText">Elige un canal de la lista.</span>
+        <div class="r"><span id="statStats"></span></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog id="setDlg" aria-labelledby="setTitle">
+  <form id="setForm" autocomplete="off" novalidate>
+    <div class="dlg-head"><h3 id="setTitle">Ajustes</h3><button class="iconbtn" id="setClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="tabs" id="setTabs" role="tablist"></div>
+    <div class="dlg-body" id="setPanels"></div>
+    <p class="dlg-msg" id="setMsg" role="status"></p>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="setCancel">Cerrar</button>
+      <button class="btn primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="soundDlg" aria-labelledby="soundTitle">
+  <div class="dlg-head"><h3 id="soundTitle">Sonido</h3><button class="iconbtn" id="soundClose" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="dlg-body">
+    <fieldset class="snd-scope">
+      <legend>Los cambios valen para</legend>
+      <label class="chk"><input type="radio" name="soundScope" id="soundGlobal" value="global" checked> Todos los canales</label>
+      <label class="chk"><input type="radio" name="soundScope" id="soundChannel" value="channel"> <span id="soundChannelName">Solo este canal</span></label>
+    </fieldset>
+    <section class="snd-sec">
+      <h4>Igualar el volumen</h4>
+      <label class="chk"><input type="checkbox" id="levelOn"> Igualar el volumen: sube lo bajo y baja lo alto</label>
+      <label>Nivel al que igualar <output id="levelTargetOut"></output><input type="range" id="levelTarget" min="-40" max="-6" step="1"></label>
+      <label>Lo máximo que puede subir <output id="levelBoostOut"></output><input type="range" id="levelBoost" min="0" max="24" step="1"></label>
+      <p class="dlg-hint" id="levelRead" role="status"></p>
+      <p class="dlg-hint" id="levelOwn"></p>
+      <button class="btn" type="button" id="levelUseGlobal" hidden>Usar el ajuste de todos los canales</button>
+    </section>
+    <section class="snd-sec">
+      <h4>Ecualizador</h4>
+      <label class="chk"><input type="checkbox" id="eqOn"> Activar el ecualizador</label>
+      <label>Preajuste <select id="eqPreset"></select></label>
+      <div class="eq-bands" id="eqBands"></div>
+      <p class="dlg-hint" id="eqOwn"></p>
+      <button class="btn" type="button" id="eqUseGlobal" hidden>Usar el ajuste de todos los canales</button>
+    </section>
+    <p class="dlg-hint" id="soundNote">Lo que cambies se guarda en este navegador y se aplica al instante.</p>
+  </div>
+  <div class="dlg-actions"><button class="btn primary" type="button" id="soundOk">Cerrar</button></div>
+</dialog>
+
+<dialog id="askDlg" aria-labelledby="askTitle">
+  <form id="askForm" autocomplete="off">
+    <div class="dlg-head"><h3 id="askTitle">Asistente</h3><button class="iconbtn" id="askClose" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="dlg-body">
+      <label class="field"><span>Pregunta o da una orden</span>
+        <input id="askInput" type="text" maxlength="500" placeholder="«pon Movistar Plus», «La 1 y Cuatro en multivisión rotando cada 30 s»…">
+      </label>
+      <div id="askOut" class="ask-out" role="status" aria-live="polite"></div>
+    </div>
+    <div class="dlg-actions"><button class="btn primary" type="submit" id="askGo">Enviar</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/vendor/mpegts.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

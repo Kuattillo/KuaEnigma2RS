@@ -1,0 +1,71 @@
+KuaEnigma2 RS 0.3.2 — versión portable para Windows 11 (64 bits)
+================================================================
+
+No necesita instalación, Docker, Python ni Node.
+
+CÓMO USARLO
+-----------
+1. Descomprime TODO el ZIP en una carpeta con permisos de escritura
+   (por ejemplo, C:\KuaEnigma2RS). No ejecutes nada desde dentro del ZIP.
+   Deben quedar juntos:
+     - KuaEnigma2RS.exe
+     - WebView2Loader.dll
+     - LEEME.txt
+2. Doble clic en KuaEnigma2RS.exe.
+3. Se abre una ventana propia de la aplicación (WebView2), sin navegador,
+   sin barra de direcciones y sin pestañas. La primera vez tarda unos
+   segundos porque extrae ffmpeg.
+4. Al cerrar esa ventana se cierra también el servidor y se matan todos
+   sus procesos hijos (ffmpeg y WebView2). No queda nada en segundo plano.
+5. La primera vez Windows preguntará por el firewall. Permite el acceso
+   en redes privadas si quieres verlo desde el móvil, la tele o otro PC.
+   En el móvil, abre http://IP-DEL-PC:8790: el botón de arriba (junto a
+   la rueda dentada) muestra la lista de canales a pantalla completa.
+
+QUÉ CREA
+--------
+Junto al ejecutable aparece una carpeta "data" con:
+  - settings.json     ajustes (deco, imagen, guía, IA)
+  - channels.json     lista de canales
+  - epg_map.json      mapa de la guía
+  - tracks.json       pistas de audio aprendidas
+  - bin\ffmpeg.exe    ffmpeg extraído del propio ejecutable
+  - kuaenigma2rs.log  registro de la última ejecución
+
+Para desinstalarlo, borra el ejecutable, la DLL y la carpeta "data".
+
+CONFIGURACIÓN
+-------------
+Lo normal se cambia desde la rueda dentada de la ventana (dirección del
+deco, puerto del webif, bouquet, imagen, guía, asistente).
+
+Variables de entorno opcionales:
+  E2_HOST=192.168.1.50
+  E2_PORT=888
+  E2_STREAM_PORT=8001
+  E2_USER=
+  E2_PASSWORD=
+  E2_BOUQUET=Movistar+ IPLUSHD
+  KUA_PORT=8790
+  KUA_HOST=0.0.0.0
+  KUA_DATA_DIR=C:\ruta\a\data
+
+  KUA_NO_WEBAPP=1   abre el navegador normal en vez de la ventana WebView2
+  KUA_NO_BROWSER=1  con KUA_NO_WEBAPP, no abre nada (servidor solo)
+
+Las que vengan por entorno quedan bloqueadas en la interfaz.
+
+NOTAS
+-----
+- Windows 11 ya trae el runtime de WebView2 (Edge). Si en un equipo muy
+  recortado faltara, instala "Microsoft Edge WebView2 Runtime" desde la
+  web de Microsoft; sin él la ventana no puede crearse.
+- No separes WebView2Loader.dll del .exe: Windows la carga al arrancar.
+- El ejecutable no está firmado: SmartScreen puede avisar. Usa
+  "Más información" > "Ejecutar de todas formas".
+- Si el puerto 8790 está ocupado, define KUA_PORT con otro.
+- El deco debe estar accesible desde el PC. La app no cambia de canal
+  en el deco: solo lee su lista y su stream.
+- Si un canal no se ve, mira data\kuaenigma2rs.log. Los canales de
+  Movistar suelen necesitar transcodificación; el modo se indica en el
+  faldón (DIRECTO, REMUX o TRANSCODE).
