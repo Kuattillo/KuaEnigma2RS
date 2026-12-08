@@ -1,5 +1,22 @@
 # Historial de versiones
 
+## Android 0.1.8 — 2026-12-08
+
+App nativa para Android que habla **directamente con el deco**, sin servidor ni Docker.
+
+- Lista de canales, buscador, secciones y favoritos.
+- Diseño adaptado a móvil (lista bajo el vídeo y a pantalla completa), tablet (dos paneles)
+  y Android TV (rail lateral, Leanback y foco D-pad).
+- Reproducción con **LibVLC**: H.264, MPEG-2 y AC-3 por software, con 8001 primero y 8002 de
+  reserva (salto a los 10 s).
+- Selector de **bouquet** leyendo los que devuelve el deco tras probar la conexión.
+- **EPG Múltiple** con Koala de 7 días: pestañas de día, franjas Todo/Mañana/Tarde/Noche/Madrugada,
+  sinopsis y programación/desprogramación de grabaciones futuras.
+- Guía del canal, grabaciones, foto y «Abrir en VLC».
+- **No incluye** multivisión, ecualizador, asistente de IA, estudio de aspecto, servidor web/API
+  ni transcodificación en servidor. Requiere deco con Webif 888 y stream 8001 (y 8002 opcional).
+
+
 ## 0.3.2 — 2026-12-06
 
 - **EPG Múltiple**: rejilla de todos los canales con guía, 7 días, buscador, filtro por

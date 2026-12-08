@@ -8,7 +8,21 @@ La premisa es el **consumo mínimo**: el vídeo se reenvía tal cual cuando el c
 (0 % de CPU), se copia sin recomprimir cuando solo hay que arreglar el audio, y solo se
 transcodifica cuando no hay otra forma de que un navegador lo reproduzca.
 
-## Funciones
+## Dos ediciones distintas
+
+| | Docker / Windows (servidor) | Android (APK) |
+|---|---|---|
+| Dónde corre | PC/NAS/mini-PC con Docker, o el `.exe` de Windows | En el propio móvil, tablet o TV |
+| Necesita servidor | **Sí** (contenedor o ejecutable) | **No** |
+| Cómo se usa | Navegador, o ventana WebView2 en Windows | App nativa |
+| Vídeo | Directo, remux o **transcode con ffmpeg** en el servidor | **LibVLC decodifica por software**; sin transcode |
+| Multivisión, ecualizador, IA, temas | Sí | **No** |
+| Requisitos propios | Docker o Windows + ffmpeg | Android 8+, deco con Webif 888 y stream 8001 |
+
+Son versiones independientes: el servidor va por **0.3.2** y la app Android por **0.1.8**.
+La edición Android se documenta aparte en **[ANDROID.md](ANDROID.md)**.
+
+## Funciones del servidor (Docker/Windows)
 
 - **Lista de canales** del bouquet, con secciones en desplegable, buscador, favoritos y picons.
 - **Reproductor MPEG-TS** (mpegts.js) con sondeo del PMT y tres caminos: directo, remux y transcode.
@@ -46,6 +60,19 @@ docker compose up -d --build
 
 Abre `http://IP-del-servidor:8790`. El puerto se cambia con `KUA_PORT` en `.env`.
 La imagen es `ghcr.io/kuattillo/kuaenigma2rs:latest` (también `:<versión>`).
+
+## Android (APK directa al deco)
+
+La APK **no usa servidor ni Docker**: habla directamente con OpenWebif y con el stream del deco.
+Descarga el APK de la release **Android** y sigue [ANDROID.md](ANDROID.md).
+
+Incluye lista adaptada a móvil/tablet/TV, LibVLC con decodificación software de MPEG-2/AC-3,
+selector de bouquet tras probar la conexión, EPG Múltiple Koala de 7 días con días y franjas,
+pistas de audio, grabaciones, temporizadores, foto y favoritos.
+
+**No incluye** multivisión, ecualizador, asistente de IA, estudio de aspecto, servidor web/API ni
+transcodificación en servidor. Requiere Android 8+, deco con **888** y **8001** accesibles y, para
+WAN, abrir ambos puertos o usar VPN. La guía Koala necesita Internet.
 
 ## Windows 11 portable
 

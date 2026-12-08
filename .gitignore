@@ -7,3 +7,11 @@
 
 /dist
 /mockup
+
+# Android
+/android/.gradle
+/android/build
+/android/app/build
+/android/local.properties
+/android/keystore.properties
+/android/keystore/
