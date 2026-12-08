@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## Android 0.1.9 — 2026-12-08
+
+- Requisitos corregidos: **888 y 8001 son solo los valores por defecto**. La app acepta los
+  puertos de webif y stream que tenga configurados el deco, y los WAN que se abran son esos.
+- Avisos de la pantalla de requisitos y seguridad ajustados a puertos configurables.
+- Incluye todo lo de 0.1.8 (EPG Múltiple Koala, bouquet tras prueba, LibVLC, móvil/tablet/TV).
+
 ## Android 0.1.8 — 2026-12-08
 
 App nativa para Android que habla **directamente con el deco**, sin servidor ni Docker.

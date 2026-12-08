@@ -4,16 +4,18 @@ APK **nativa** que habla directamente con el deco Enigma2. **No necesita servido
 Python**: no hay un KuaEnigma2 RS corriendo en un PC; la app usa OpenWebif y el stream del deco.
 
 Esta edición es independiente de la versión Docker/Windows y tiene requisitos y funciones
-distintas. Versión actual: **0.1.8** (`versionCode 9`).
+distintas. Versión actual: **0.1.9** (`versionCode 10`).
 
 ## Requisitos
 
 - Android **8 o superior**, ARM64 o ARMv7 (móvil, tablet o Android TV).
-- Deco Enigma2 encendido y accesible, con **OpenWebif en el puerto 888** y **stream en el 8001**.
-  El 8002 se usa como reserva si el 8001 no arranca.
+- Deco Enigma2 encendido y accesible, con **OpenWebif y stream en los puertos configurados en el deco**.
+  Por defecto son **888** (webif) y **8001** (stream), pero pueden ser cualquier otro; la app permite
+  indicarlos. El 8002 se usa como reserva si el puerto de stream principal no arranca.
 - En la misma WiFi: basta la IP local del deco.
-- Fuera de casa: **IP WAN o DDNS** y los puertos **888 y 8001** abiertos/redirigidos en el router
-  (8002 opcional). Si el operador usa CGNAT, la WAN no funcionará; usa VPN.
+- Fuera de casa: **IP WAN o DDNS** y los **puertos del webif y del stream** abiertos/redirigidos en
+  el router (los que tengas configurados; por defecto 888 y 8001, más 8002 si lo usas de reserva).
+  Si el operador usa CGNAT, la WAN no funcionará; usa VPN.
 - Internet para descargar la **EPG Koala de 7 días**. Sin Internet se puede ver la tele, pero no
   actualizar la guía múltiple.
 - Permiso de ubicación **opcional**, solo para recordar el nombre de la WiFi de casa. Sin él,
@@ -63,7 +65,7 @@ keystore; no se publica en el repositorio.
 
 ## Seguridad
 
-Abrir 888 y 8001 a Internet expone el webif y el stream del deco. La app no añade autenticación
+Abrir los puertos del webif y del stream a Internet expone el deco. La app no añade autenticación
 al webif. Lo recomendable es **VPN (WireGuard/Tailscale)** o un **proxy HTTPS con autenticación**.
 Si el webif tiene usuario y contraseña, la app los usa para las peticiones y el vídeo.
 

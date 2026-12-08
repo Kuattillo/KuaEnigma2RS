@@ -17,9 +17,9 @@ transcodifica cuando no hay otra forma de que un navegador lo reproduzca.
 | Cómo se usa | Navegador, o ventana WebView2 en Windows | App nativa |
 | Vídeo | Directo, remux o **transcode con ffmpeg** en el servidor | **LibVLC decodifica por software**; sin transcode |
 | Multivisión, ecualizador, IA, temas | Sí | **No** |
-| Requisitos propios | Docker o Windows + ffmpeg | Android 8+, deco con Webif 888 y stream 8001 |
+| Requisitos propios | Docker o Windows + ffmpeg | Android 8+, deco con webif y stream accesibles |
 
-Son versiones independientes: el servidor va por **0.3.2** y la app Android por **0.1.8**.
+Son versiones independientes: el servidor va por **0.3.2** y la app Android por **0.1.9**.
 La edición Android se documenta aparte en **[ANDROID.md](ANDROID.md)**.
 
 ## Funciones del servidor (Docker/Windows)
@@ -71,8 +71,8 @@ selector de bouquet tras probar la conexión, EPG Múltiple Koala de 7 días con
 pistas de audio, grabaciones, temporizadores, foto y favoritos.
 
 **No incluye** multivisión, ecualizador, asistente de IA, estudio de aspecto, servidor web/API ni
-transcodificación en servidor. Requiere Android 8+, deco con **888** y **8001** accesibles y, para
-WAN, abrir ambos puertos o usar VPN. La guía Koala necesita Internet.
+transcodificación en servidor. Requiere Android 8+, deco con webif y stream accesibles en los
+puertos configurados (por defecto 888 y 8001) y, para WAN, abrir esos puertos o usar VPN.
 
 ## Windows 11 portable
 
